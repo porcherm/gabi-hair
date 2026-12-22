@@ -770,50 +770,24 @@ select {
   }
 }
 
-:root {
-  --primary: #8b303f;
-  --dark: #3a1720;
-  --background: #fff9f0;
-  --ink: #301a1e;
-  --surface: #f1e1d7;
-  --muted: #694a4e;
-  --button-text: #fff;
-}
-.gabi {
-  --button-radius: 4px;
-  --image-radius: 2px;
-  --card-radius: 5px;
-}
-.gabi h1,
-.gabi h2 {
-  font-family: var(--serif), Georgia, serif;
-  font-weight: 650;
-  letter-spacing: -0.045em;
-}
-.gabi .hero {
-  background: linear-gradient(100deg, #f7ece0, #fff9f0);
-}
-.gabi .photo {
-  outline: 1px solid #8b303f;
-  outline-offset: 9px;
-}
-.gabi .offer-card {
-  border-top: 4px solid var(--primary);
-}
-.gabi .brand-mark {
-  border-radius: 4px;
-}
-.info-stack {
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
   display: grid;
   gap: 1rem;
 }
-.info-stack > div {
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
   padding: 1.2rem;
   border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
   border-radius: var(--card-radius, 14px);
-  background: var(--background);
+  background: var(--card-bg, var(--background));
 }
-.info-stack p {
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
   margin-top: 0.5rem;
   color: var(--muted);
 }
@@ -833,18 +807,368 @@ select {
   .editorial {
     grid-template-columns: 1fr;
   }
-  .hero-inner:has(> .photo:first-child) > .hero-copy {
-    grid-row: 1;
+}
+
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
   }
-  .hero-inner:has(> .photo:first-child) > .photo {
-    grid-row: 2;
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
   }
 }
 
+/* Gabi Hair — barbearia moderna e gráfica: osso, preto e vermelhão.
+   Assinatura: tipografia gigante, foto em círculo e cartões em blocos de cor. */
+:root {
+  --primary: #121212;
+  --dark: #121212;
+  --background: #f6f3ec;
+  --ink: #121212;
+  --surface: #ebe6da;
+  --muted: #4a4640;
+  --button-text: #fff;
+  --vermelhao: #e8502a;
+}
+.gabi {
+  --button-radius: 999px;
+  --image-radius: 50%;
+  --card-radius: 28px;
+  --icon-radius: 50%;
+  --footer-bg: #121212;
+  --card-bg: #f6f3ec;
+}
+.gabi h1,
+.gabi h2,
+.gabi h3,
+.gabi .brand strong {
+  font-family: var(--serif), "Arial Black", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.gabi h1 {
+  font-size: clamp(3.4rem, 9vw, 8.4rem);
+  line-height: 0.88;
+  max-width: 8ch;
+}
+.gabi h2 {
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  line-height: 0.95;
+}
+.gabi h3 {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+.gabi .eyebrow {
+  display: inline-block;
+  background: var(--vermelhao);
+  color: #121212;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+}
+.gabi .btn {
+  font-weight: 700;
+  transition: transform 0.15s, background-color 0.15s;
+}
+.gabi .btn:hover {
+  background: #2b2b2b;
+  filter: none;
+}
+.gabi .btn-secondary {
+  border: 2px solid var(--ink);
+}
+.gabi .btn-secondary:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.gabi .demo-notice {
+  background: #121212;
+}
+
+/* Cabeçalho com navegação em pílulas */
+.gabi header {
+  border-bottom: 2px solid var(--ink);
+}
+.gabi .brand-mark {
+  border-radius: 50%;
+  background: #121212;
+  color: var(--vermelhao);
+  font-family: var(--serif);
+}
+.gabi nav {
+  gap: 0.3rem;
+}
+.gabi nav a {
+  padding: 0.5rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.gabi nav a[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.gabi nav a:hover:not([aria-current="page"]) {
+  border-color: var(--ink);
+}
+
+/* Hero: título gigante e foto em círculo */
+.gabi .hero {
+  position: relative;
+}
+.gabi .hero-inner {
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 1rem;
+  min-height: min(84vh, 720px);
+}
+.gabi .hero .photo {
+  border-radius: 50%;
+  box-shadow: 0 0 0 16px var(--vermelhao);
+  margin: 16px;
+}
+.gabi .hero .photo img {
+  aspect-ratio: 1;
+  object-position: 50% 30%;
+}
+.gabi .hero .photo figcaption {
+  bottom: 8%;
+  left: 14%;
+  right: 14%;
+  border-radius: 999px;
+}
+.gabi .hero-inner::after {
+  content: "✱";
+  position: absolute;
+  right: 2%;
+  top: 8%;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+  color: var(--ink);
+  pointer-events: none;
+}
+.gabi .hero-description {
+  max-width: 40ch;
+}
+
+/* Serviços em blocos de cor */
+.gabi .offer-grid {
+  gap: 1.2rem;
+}
+.gabi .offer-card {
+  border: 2px solid var(--ink);
+  padding: 2rem 1.6rem 1.6rem;
+  min-height: 330px;
+  transition: transform 0.2s;
+}
+.gabi .offer-card:hover {
+  transform: translateY(-4px);
+}
+.gabi .offer-card:nth-child(4n + 1) {
+  background: var(--vermelhao);
+  --muted: #121212;
+  --primary: #121212;
+}
+.gabi .offer-card:nth-child(4n + 2) {
+  background: #121212;
+  color: #f6f3ec;
+  --muted: #d6d1c6;
+  --primary: #ffb199;
+  --ink: #f6f3ec;
+}
+.gabi .offer-card:nth-child(4n + 2) .btn-secondary {
+  border-color: #f6f3ec;
+  color: #f6f3ec;
+}
+.gabi .offer-card:nth-child(4n + 3) {
+  background: var(--surface);
+}
+.gabi .offer-card:nth-child(4n) {
+  background: #fff;
+}
+.gabi .offer-icon {
+  background: transparent;
+  border: 2px solid currentColor;
+  color: inherit;
+}
+.gabi .offer-card .tag {
+  font-weight: 700;
+  color: inherit;
+}
+
+/* Destaques e passos */
+.gabi .features {
+  background: var(--vermelhao);
+  --muted: #121212;
+  --primary: #121212;
+  border-block: 2px solid var(--ink);
+}
+.gabi .features h2::after {
+  content: none;
+}
+.gabi .feature-grid > div {
+  border-left: 0;
+  border-top: 3px solid var(--ink);
+  padding: 1rem 0 0;
+}
+.gabi .process {
+  background: var(--background);
+}
+.gabi .steps {
+  counter-reset: passo;
+}
+.gabi .steps li {
+  counter-increment: passo;
+  border-top: 0;
+  padding: 0;
+}
+.gabi .steps .step-icon {
+  display: none;
+}
+.gabi .steps li::before {
+  content: counter(passo);
+  display: block;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 7rem;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+/* FAQ, contato, rodapé */
+.gabi summary {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.gabi details {
+  border-bottom: 2px solid var(--ink);
+}
+.gabi .contact-panel {
+  background: #121212;
+  --ink: #f6f3ec;
+  --muted: #d6d1c6;
+  --primary: #f6f3ec;
+  --button-text: #121212;
+  color: #f6f3ec;
+}
+.gabi .contact-panel .btn-secondary {
+  border-color: #f6f3ec;
+}
+.gabi .contact-panel .location {
+  border-left-color: rgba(246, 243, 236, 0.3);
+}
+.gabi footer {
+  border-top: 8px solid var(--vermelhao);
+}
+.gabi .float {
+  background: var(--vermelhao);
+  color: #121212;
+  border: 2px solid #121212;
+}
+
+@media (max-width: 1000px) {
+  .gabi .hero-inner {
+    grid-template-columns: 1fr 0.8fr;
+  }
+}
 @media (max-width: 700px) {
+  .gabi h1 {
+    font-size: clamp(3.4rem, 19vw, 5rem);
+  }
   .gabi .hero-inner {
     grid-template-columns: 1fr;
-    gap: 2rem;
     min-height: 0;
+  }
+  .gabi .hero .photo {
+    width: min(78%, 320px);
+    margin: 20px auto;
+  }
+  .gabi .hero-inner::after {
+    top: 2%;
+  }
+  .gabi .offer-card {
+    min-height: 0;
+  }
+  .gabi .steps li::before {
+    font-size: 5rem;
   }
 }
